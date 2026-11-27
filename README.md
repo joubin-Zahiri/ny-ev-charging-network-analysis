@@ -3,7 +3,7 @@
 Connectivity thresholds, critical stations, and the cost of robustness in New York State's EV fast-charging network.
 
 Course project for SSIE 641 Advanced Topics in Network Science, Binghamton University, Fall 2026.
-Authors: Joubin Zahiri Khameneh, Shamim Sharbaf, Zeinab Davoodmanesh.
+Authors: Joubin Zahiri Khameneh
 
 ## What the project does
 
