@@ -1,0 +1,24 @@
+# AFDC downloads (get them from the AFDC, see data/README.md)
+data/*alt_fuel_stations*.csv
+
+# files written by the notebook
+data/candidates.csv
+data/sites.csv
+data/*.png
+*.png
+
+# raw Census downloads (ny_places.csv is built from them)
+data/2020_gaz_place_36.txt
+data/DECENNIALPL2020*
+
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# private or local files
+.env
+*.key
+.DS_Store
+Thumbs.db
+*.log

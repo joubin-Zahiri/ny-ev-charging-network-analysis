@@ -1,0 +1,6 @@
+numpy
+pandas
+igraph
+matplotlib
+requests
+jupyter
