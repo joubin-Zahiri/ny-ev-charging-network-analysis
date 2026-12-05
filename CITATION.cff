@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Coverage Is Not Connectivity: New York State EV Charging Network Analysis"
+authors:
+  - family-names: "Zahiri Khameneh"
+    given-names: "Joubin"
+    affiliation: "Binghamton University"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/joubin-Zahiri/ny-ev-charging-network-analysis"
+type: software
+keywords:
+  - electric vehicle charging
+  - network science
+  - percolation
+  - network robustness
+  - spatial networks
+  - infrastructure planning
