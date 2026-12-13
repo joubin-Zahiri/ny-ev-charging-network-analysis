@@ -5,6 +5,12 @@ authors:
   - family-names: "Zahiri Khameneh"
     given-names: "Joubin"
     affiliation: "Binghamton University"
+  - family-names: "Sharbaf"
+    given-names: "Shamim"
+    affiliation: "Binghamton University"
+  - family-names: "Davoudmanesh"
+    given-names: "Zeinab"
+    affiliation: "Binghamton University"
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/joubin-Zahiri/ny-ev-charging-network-analysis"

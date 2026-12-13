@@ -3,7 +3,9 @@
 Connectivity thresholds, critical stations, and the cost of robustness in New York State's EV fast-charging network.
 
 Course project for SSIE 641 Advanced Topics in Network Science, Binghamton University, Fall 2026.
-Authors: Joubin Zahiri Khameneh
+Instructor: Sadamori Kojaku.
+
+Authors: Joubin Zahiri Khameneh, Shamim Sharbaf, Zeinab Davoudmanesh
 
 ## What the project does
 
@@ -34,11 +36,10 @@ Main results:
 ## How to run
 
 1. Install the packages: `pip install -r requirements.txt`
-2. Put the input files in the `data` folder as described in `data/README.md`.
-3. Open `ev_charging_network_ny.ipynb` and run all cells from top to bottom. This takes about 6 minutes. Figures and intermediate files are written to the `data` folder.
-4. Optional: `python supplementary_checks.py` (about 8 minutes).
+2. Open `ev_charging_network_ny.ipynb` and run all cells from top to bottom. This takes about 6 minutes. Figures and intermediate files are written to the `data` folder.
+3. Optional: `python supplementary_checks.py` (about 8 minutes).
 
-With the road-distance files in `data`, the notebook needs no internet connection. Without them, it downloads the road distances from the public OSRM server, which takes about 20 minutes and gives slightly different numbers, because OpenStreetMap changes over time.
+Every input file is in `data`, including the station snapshots and the precomputed road distances, so the notebook needs no internet connection and no separate download. If the road-distance files are removed, the notebook downloads the distances from the public OSRM server instead, which takes about 20 minutes and gives slightly different numbers, because OpenStreetMap changes over time.
 
 ## Supplementary calculations
 
@@ -55,6 +56,8 @@ The figure of stations added with and without the single-failure rule was redraw
 A site that combines several stations is represented by its largest station. When two stations of a site have the same number of ports, the choice depends on the sort order of the installed pandas and NumPy versions. This changed one link in our runs (30,130 or 30,131 links at 50 miles). The numbers in the paper come from the run with 30,130 links. No other reported result is affected.
 
 ## Data sources
+
+All input files are included in `data`. The station snapshots are U.S. government works in the public domain and are redistributed here unchanged.
 
 - U.S. Department of Energy, Alternative Fuels Data Center: alternative fuel stations, New York, electric.
 - U.S. Census Bureau: 2020 Census redistricting data, Table P1, and 2020 Gazetteer file for places.

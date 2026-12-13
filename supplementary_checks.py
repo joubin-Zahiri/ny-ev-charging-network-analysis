@@ -55,6 +55,11 @@ print(table)
 print()
 print("3. The station behind the 30-mile value of the combined series at the end of 2023")
 dates = sorted(snapshots)
+years = [d.year for d in dates]
+if 2023 not in years or 2024 not in years:
+    print("needs the annual AFDC snapshots for 2023 and 2024, see data/README.md")
+    raise SystemExit
+
 d23 = [d for d in dates if d.year == 2023][0]
 d24 = [d for d in dates if d.year == 2024][0]
 

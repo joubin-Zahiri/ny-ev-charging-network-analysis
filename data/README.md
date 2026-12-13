@@ -1,46 +1,52 @@
 # Data
 
-The notebook reads input files from this directory.
+The notebook reads every input file from this directory. Nothing has to be downloaded.
 
-## Included Datasets
+## Station data
 
-| File | Description | Source and License |
+| File | Description |
+|---|---|
+| `alt_fuel_stations_historical_day (Nov 25 2026).csv` | the snapshot the analysis is built on |
+| `alt_fuel_stations_historical_day (Dec 31 2014).csv` through `(Dec 31 2025).csv` | annual snapshots, used for the growth and validation sections |
+| `alt_fuel_stations (Sep 23 2026).csv` | earlier snapshot, used to identify recently added stations |
+
+Source: U.S. Department of Energy, Alternative Fuels Data Center, Alternative Fuel Stations, New York, electric. Downloaded from https://afdc.energy.gov/data_download with the original filenames kept.
+
+These files are works of the U.S. government and are in the public domain, so they are redistributed here unchanged rather than left for the reader to download. Citation of the data is requested by the AFDC and is given in the main README.
+
+## Census and boundary data
+
+| File | Description | Source |
 |---|---|---|
-| `ny_places.csv` | New York Census places, population, and geographic coordinates | U.S. Census Bureau, 2020 Census Table P1 and Gazetteer Files |
+| `ny_places.csv` | New York Census places, population, and coordinates | U.S. Census Bureau, 2020 Census Table P1 and Gazetteer Files |
 | `ny_boundary.csv` | New York State boundary | Natural Earth, public domain |
-| `ny_highways.csv` | Major highways used for map visualization | Natural Earth, public domain |
+| `ny_highways.csv` | major highways, used for the maps | Natural Earth, public domain |
 
-## External Datasets
+`ny_places.csv` is built from the raw Census downloads (`2020_gaz_place_36.txt` and `DECENNIALPL2020.P1-Data.csv`). The notebook rebuilds it if it is absent and the raw files are present; otherwise it reads it directly.
 
-AFDC station datasets are not included in this repository. Download them from the [Alternative Fuels Data Center](https://afdc.energy.gov/data_download) and place them in this directory.
+## Road distances
 
-| Dataset | Date | Required |
-|---|---|---|
-| Historical EV charging stations, New York | November 25, 2026 | Yes |
-| Annual historical snapshots | December 31, 2014–2025 | Optional |
-| Earlier EV charging station snapshot | September 23, 2026 | Optional |
+| File | Description |
+|---|---|
+| `road_miles_nov25.npy` | road distance in miles between every pair of station coordinates |
+| `road_points_nov25.csv` | the coordinates those distances correspond to, in order |
 
-Use the original download filenames.
+These are included so the notebook runs offline and reproduces the numbers in the paper exactly. They were computed with the OSRM routing engine on OpenStreetMap data.
 
-## Road Distance Data
+If both files are removed, the notebook recomputes them from the public OSRM server. That takes about 20 minutes and gives slightly different numbers, because OpenStreetMap changes over time. Follow the applicable server usage policies if you do this.
 
-The following files are not distributed with this repository:
+Road network data: © OpenStreetMap contributors, available under the Open Database License (ODbL).
 
-- `road_miles_nov25.npy`
-- `road_points_nov25.csv`
+- https://www.openstreetmap.org/copyright
+- https://project-osrm.org/
+- https://opendatacommons.org/licenses/odbl/1-0/
 
-The notebook contains code to regenerate these files using OSRM and OpenStreetMap data. Follow the applicable server usage policies and licensing requirements.
+## Files written by the notebook
 
-Road network data: © OpenStreetMap contributors.
+`sites.csv`, `candidates.csv` and the figures are produced by the notebook and are not tracked.
 
-- [OpenStreetMap copyright and licensing](https://www.openstreetmap.org/copyright)
-- [OSRM](https://project-osrm.org/)
-- [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+## Additional sources
 
-Regenerated road distances may produce minor numerical differences from the original analysis.
-
-## Additional Data Sources
-
-- [U.S. Census Bureau](https://data.census.gov/)
-- [Census Gazetteer Files](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html)
-- [Natural Earth](https://www.naturalearthdata.com/)
+- https://data.census.gov/
+- https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html
+- https://www.naturalearthdata.com/

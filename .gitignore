@@ -1,6 +1,3 @@
-# AFDC downloads (get them from the AFDC, see data/README.md)
-data/*alt_fuel_stations*.csv
-
 # files written by the notebook
 data/candidates.csv
 data/sites.csv
